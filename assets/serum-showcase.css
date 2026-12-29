@@ -153,6 +153,12 @@ header.top.scrolled {
   align-items: center;
   gap: 10px;
   color: var(--text);
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  color: var(--text);
+  text-decoration: none;
 }
 
 .brand-mark {
@@ -160,11 +166,6 @@ header.top.scrolled {
   height: 24px;
   display: block;
   flex-shrink: 0;
-  transition: transform 0.35s var(--ease-dna);
-}
-
-.brand-link:hover .brand-mark {
-  transform: rotate(-8deg) scale(1.06);
 }
 
 .brand-word {

@@ -234,14 +234,15 @@
     color: var(--fg);
     white-space: nowrap;
   }
-  .blood-brand-mark {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    object-fit: cover;
-    border: 1px solid rgba(224, 36, 36, 0.48);
+  .blood-brand-svg {
+    width: 24px;
+    height: 24px;
     display: block;
     flex-shrink: 0;
+  }
+  .blood-brand-word {
+    display: inline-block;
+    line-height: 1;
   }
   .tui-titlebar-left em {
     font-family: "Instrument Serif", Georgia, serif;
@@ -255,13 +256,13 @@
   .tui-titlebar-left a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     color: var(--fg);
     text-decoration: none;
   }
   #titlebar-left a:hover,
   .tui-titlebar-left a:hover {
-    color: var(--accent-2);
+    color: var(--fg);
     text-decoration: none;
   }
 

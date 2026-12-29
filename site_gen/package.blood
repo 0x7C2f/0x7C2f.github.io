@@ -1,0 +1,5 @@
+Package {
+    name: "site_gen"
+    version: "0.1.0"
+    entry: "site_gen.main"
+}

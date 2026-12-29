@@ -1,0 +1,67 @@
+namespace site_gen
+
+pub fn blood_head_tags() -> str {
+    "  <link rel=\"icon\" type=\"image/jpeg\" href=\"/images/bloodshell-logo.jpg\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />"
+}
+
+pub fn blood_brand_html() -> str {
+    "<span class=\"tui-titlebar-left\"><a href=\"/\"><img class=\"blood-brand-mark\" src=\"/images/bloodshell-logo.jpg\" alt=\"\" />0x7C2f<em>.io</em></a></span>"
+}
+
+pub fn theme_html(src: str) -> str {
+    let out = src.clone()
+    if (!out.contains("family=Instrument+Serif")) {
+        out = out.replace(
+            "  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />",
+            blood_head_tags()
+        )
+    }
+    if (out.contains("[ <a href=\"/\">0x7C2f</a> ]")) {
+        out = out.replace(
+            "<span class=\"tui-titlebar-left\">[ <a href=\"/\">0x7C2f</a> ]</span>",
+            blood_brand_html()
+        )
+    }
+    out
+}
+
+pub fn pages() -> Vec<str> {
+    [
+        "../404.html",
+        "../about/index.html",
+        "../blog/index.html",
+        "../files/index.html",
+        "../dead-children-currency/index.html",
+        "../doppler-curve-localization-simulator/index.html",
+        "../mcp-servers-github-pages/index.html",
+        "../mcp-usage-guide/index.html"
+    ]
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let targets = pages()
+    let updated: u64 = 0
+    for path in targets {
+        let orig = std.sys.Fs.read_text(path)?
+        let next = theme_html(orig)
+        if (next != orig) {
+            std.sys.write_text(path, next)?
+            updated += 1
+            std.sys.Stdio.write_out("themed: $path\n")?
+        } else {
+            std.sys.Stdio.write_out("ok:     $path\n")?
+        }
+    }
+    std.sys.Stdio.write_out("done: $updated page(s) updated by blood site_gen\n")?
+    0
+}
+
+test "theme_html adds blood fonts and brand once" {
+    let sample = "<head>\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />\n</head>\n<body><span class=\"tui-titlebar-left\">[ <a href=\"/\">0x7C2f</a> ]</span></body>"
+    let first = theme_html(sample)
+    assert first.contains("family=Instrument+Serif")
+    assert first.contains("blood-brand-mark")
+    assert !first.contains("[ <a href=\"/\">0x7C2f</a> ]")
+    let second = theme_html(first)
+    assert second == first
+}

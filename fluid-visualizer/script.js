@@ -97,7 +97,7 @@ let config = {
     SUNRAYS_WEIGHT: 1.0,
 
     // ---- audio reactive (added) ----
-    AUDIO_ENABLED: true,
+    AUDIO_ENABLED: false,
     AUDIO_GAIN: 1.0,
     BASS_GAIN: 1.0,
     TREBLE_GAIN: 1.0,

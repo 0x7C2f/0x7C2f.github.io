@@ -28,10 +28,11 @@ pub fn theme_html(src: str, active: str) -> str {
             blood_head_tags()
         )
     }
-    out = out.replace("href=\"/assets/design-system.css\"", "href=\"/assets/design-system.css?v=blood4\"")
-    out = out.replace("href=\"/assets/design-system.css?v=blood\"", "href=\"/assets/design-system.css?v=blood4\"")
-    out = out.replace("href=\"/assets/design-system.css?v=blood2\"", "href=\"/assets/design-system.css?v=blood4\"")
-    out = out.replace("href=\"/assets/design-system.css?v=blood3\"", "href=\"/assets/design-system.css?v=blood4\"")
+    out = out.replace("href=\"/assets/design-system.css\"", "href=\"/assets/design-system.css?v=blood5\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood\"", "href=\"/assets/design-system.css?v=blood5\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood2\"", "href=\"/assets/design-system.css?v=blood5\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood3\"", "href=\"/assets/design-system.css?v=blood5\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood4\"", "href=\"/assets/design-system.css?v=blood5\"")
 
     let start = out.find("<header class=\"tui-header\">") catch { NotFound => 999999 }
     let end = out.find("</header>") catch { NotFound => 999999 }

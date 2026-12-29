@@ -1382,24 +1382,17 @@
             if (f) loadFile(f);
         });
 
-        // first gesture unlocks the AudioContext -> start the demo beat
+        // audio is disabled by default; only auto-start when explicitly requested
         const kickstart = () => {
             if (state.autoStarted || state.mode !== 'off') return;
             state.autoStarted = true;
             const params = new URLSearchParams(location.search);
             if (params.has('mic')) { enableMic(); return; }
-            if (params.get('demo') === '0') return;
             if (params.has('audio')) { loadURL(params.get('audio')); return; }
-            demo();
+            if (params.get('demo') === '1') { demo(); return; }
         };
         window.addEventListener('pointerdown', kickstart, { once: true });
         window.addEventListener('keydown', kickstart, { once: true });
-
-        // ?audio=... starts immediately (user gesture still recommended)
-        const params = new URLSearchParams(location.search);
-        if (params.get('demo') === '0') {
-            hud.flash('autoplay off · press D for demo');
-        }
     }
 
     window.FluidAudio = {

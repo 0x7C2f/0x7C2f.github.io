@@ -874,6 +874,20 @@
   }
 
   /* ── Simulator iframe wrapper ── */
+  .page-shell-wide {
+    max-width: none;
+    padding: 0;
+  }
+  .page-shell-wide .tui-titlebar,
+  .page-shell-wide .tui-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .tui-main-full {
+    padding: 0;
+    flex: 1;
+    width: 100%;
+  }
   .sim-frame-wrap {
     border: var(--border-width) var(--border-style) var(--border);
     border-radius: var(--radius);
@@ -886,6 +900,13 @@
     height: calc(100vh - 170px);
     min-height: 620px;
     border: 0;
+    background: var(--bg);
+  }
+  .sim-frame-full {
+    width: 100%;
+    min-height: calc(100vh - 108px);
+    border: 0;
+    overflow: hidden;
   }
 
   /* ── Shared Footer ── */

@@ -487,7 +487,7 @@
     if (!backdrop || !input || !list) return;
 
     const items = [
-      { title: "Bloodshell", meta: "featured project · blood", url: "https://github.com/0x7C2f/bloodshell" },
+      { title: "Bloodshell", meta: "featured project · blood", url: "https://0x7c2f.github.io/bloodshell/" },
       { title: "Blog & Guides", meta: "site · /blog/", url: "/blog/" },
       { title: "PDF Library", meta: "site · /files/", url: "/files/" },
       { title: "About 0x7C2f", meta: "site · /about/", url: "/about/" },

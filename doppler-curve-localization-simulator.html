@@ -14,13 +14,32 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', ' system-ui', 'sans-serif'],
+            sans: ['Inter Tight', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             slate: {
-              950: '#070b14',
-              925: '#0c1220',
+              950: '#060607',
+              925: '#0b0b0d',
+              900: '#0e0e10',
+              800: '#2a2a30',
+              700: '#36363e',
+              600: '#42424c',
+              500: '#676561',
+              400: '#9b9995',
+              300: '#c7c4be',
+              200: '#e2dfda',
+              100: '#f3f1ed',
+            },
+            sky: {
+              500: '#e02424',
+              400: '#ff5b57',
+              300: '#ff8a80',
+            },
+            emerald: {
+              500: '#e02424',
+              400: '#ff5b57',
+              300: '#ffb4a8',
             }
           }
         }
@@ -29,13 +48,13 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
+      background-color: #060607;
+      color: #f3f1ed;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Custom Technical Range Sliders */
+    /* Custom Technical Range Sliders (Blood/SerumUI) */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -45,8 +64,8 @@
     input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 999px;
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #151518;
+      border: 1px solid #2a2a30;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -54,31 +73,31 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #38bdf8;
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      background: #e02424;
+      border: 2px solid #060607;
+      box-shadow: 0 0 10px rgba(224, 36, 36, 0.65);
       margin-top: -7px;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.15);
-      background: #7dd3fc;
+      background: #ff5b57;
     }
     input[type="range"].primary-slider::-webkit-slider-runnable-track {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.35));
-      border-color: #10b981;
+      background: linear-gradient(90deg, rgba(122, 46, 43, 0.55), rgba(224, 36, 36, 0.45));
+      border-color: #e02424;
     }
     input[type="range"].primary-slider::-webkit-slider-thumb {
-      background: #10b981;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+      background: #ff5b57;
+      box-shadow: 0 0 12px rgba(255, 91, 87, 0.8);
     }
 
-    /* Subtle technical grid background */
+    /* Subtle technical panel (Blood/SerumUI) */
     .tech-panel {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(14, 14, 16, 0.92);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(51, 65, 85, 0.75);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      border: 1px solid #2a2a30;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.72);
     }
 
     canvas {

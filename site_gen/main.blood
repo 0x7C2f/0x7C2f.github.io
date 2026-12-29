@@ -1,7 +1,7 @@
 namespace site_gen
 
 pub fn blood_head_tags() -> str {
-    "  <link rel=\"icon\" type=\"image/jpeg\" href=\"/images/bloodshell-logo.jpg\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />"
+    "  <link rel=\"icon\" type=\"image/jpeg\" href=\"/images/bloodshell-logo.jpg\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css?v=blood\" />"
 }
 
 pub fn blood_brand_html() -> str {
@@ -14,6 +14,11 @@ pub fn theme_html(src: str) -> str {
         out = out.replace(
             "  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />",
             blood_head_tags()
+        )
+    } else if (out.contains("href=\"/assets/design-system.css\"")) {
+        out = out.replace(
+            "href=\"/assets/design-system.css\"",
+            "href=\"/assets/design-system.css?v=blood\""
         )
     }
     if (out.contains("[ <a href=\"/\">0x7C2f</a> ]")) {

@@ -204,7 +204,135 @@
     width: 100%;
     max-width: var(--shell-max-width);
     margin: 0 auto;
-    padding: var(--shell-padding);
+    padding: 58px 24px 20px;
+  }
+
+  /* ── Unified SerumUI/Blood Site-Wide Header (matches index.html) ── */
+  header.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    z-index: 60;
+    background: rgba(6, 6, 7, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(243, 241, 237, 0.12);
+  }
+  .top-inner {
+    max-width: 1240px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-word {
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--fg);
+  }
+  .brand-word em {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.18em;
+    letter-spacing: 0;
+    color: var(--accent);
+    margin-left: 1px;
+  }
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+  }
+  .topnav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    font: 500 10.5px var(--font);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .topnav a:hover {
+    color: var(--fg);
+    background: rgba(243, 241, 237, 0.05);
+    text-decoration: none;
+  }
+  .topnav a.is-active,
+  .topnav a[aria-current="page"] {
+    color: var(--fg);
+  }
+  .topnav a.is-active::after,
+  .topnav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .top .tui-search {
+    margin-left: 0;
+  }
+  .top .tui-search input {
+    width: 180px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: rgba(14, 14, 16, 0.72);
+    color: var(--fg);
+    font: 500 11px var(--font);
+  }
+  @media (max-width: 760px) {
+    .top-inner {
+      grid-template-columns: auto auto;
+      padding: 0 16px;
+    }
+    .topnav {
+      display: none;
+    }
+    .top .tui-search input {
+      width: 140px;
+    }
   }
 
   /* Titlebar (shared between startpage and section pages) */
@@ -876,9 +1004,8 @@
   /* ── Simulator iframe wrapper ── */
   .page-shell-wide {
     max-width: none;
-    padding: 0;
+    padding: 58px 0 0;
   }
-  .page-shell-wide .tui-titlebar,
   .page-shell-wide .tui-footer {
     padding-left: 24px;
     padding-right: 24px;
@@ -904,7 +1031,7 @@
   }
   .sim-frame-full {
     width: 100%;
-    min-height: calc(100vh - 108px);
+    min-height: calc(100vh - 104px);
     border: 0;
     overflow: hidden;
   }

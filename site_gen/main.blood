@@ -1,43 +1,43 @@
 namespace site_gen
 
 pub fn blood_head_tags() -> str {
-    "  <link rel=\"icon\" type=\"image/jpeg\" href=\"/images/bloodshell-logo.jpg\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css?v=blood\" />"
+    "  <link rel=\"icon\" type=\"image/jpeg\" href=\"/images/bloodshell-logo.jpg\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css?v=blood4\" />"
 }
 
-pub fn blood_brand_html() -> str {
-    "<span class=\"tui-titlebar-left\"><a href=\"/\"><svg class=\"blood-brand-svg\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#0e0e10\" stroke=\"#e02424\" stroke-width=\"1.5\" /><text x=\"14\" y=\"18.2\" text-anchor=\"middle\" font-family=\"'JetBrains Mono', ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"700\" letter-spacing=\"-0.04em\"><tspan fill=\"#f3f1ed\">0</tspan><tspan fill=\"#e02424\">x</tspan></text></svg><span class=\"blood-brand-word\">0x7C2f<em>.io</em></span></a></span>"
+pub fn blood_header_html(active: str) -> str {
+    let cls_doppler = if (active == "doppler") { " class=\"is-active\" aria-current=\"page\"" } else { "" }
+    let cls_blog = if (active == "blog") { " class=\"is-active\" aria-current=\"page\"" } else { "" }
+    let cls_files = if (active == "files") { " class=\"is-active\" aria-current=\"page\"" } else { "" }
+    let cls_about = if (active == "about") { " class=\"is-active\" aria-current=\"page\"" } else { "" }
+    "<header class=\"top\">\n  <div class=\"top-inner\">\n    <a href=\"/\" class=\"brand-link\" aria-label=\"0x7C2f Home\">\n      <svg class=\"brand-mark\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#0e0e10\" stroke=\"#e02424\" stroke-width=\"1.5\" /><text x=\"14\" y=\"18.2\" text-anchor=\"middle\" font-family=\"'JetBrains Mono', ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"700\" letter-spacing=\"-0.04em\"><tspan fill=\"#f3f1ed\">0</tspan><tspan fill=\"#e02424\">x</tspan></text></svg>\n      <span class=\"brand-word\">0x7C2f<em>.io</em></span>\n    </a>\n    <nav class=\"topnav\" aria-label=\"Primary navigation\">\n      <a href=\"/#projects\">Projects</a>\n      <a href=\"/doppler-curve-localization-simulator/\"$cls_doppler>Doppler</a>\n      <a href=\"/fluid-visualizer/\">Fluid</a>\n      <a href=\"/blog/\"$cls_blog>Blog</a>\n      <a href=\"/files/\"$cls_files>Files</a>\n      <a href=\"/about/\"$cls_about>About</a>\n    </nav>\n    <div class=\"top-right\">\n      <div class=\"tui-search\">\n        <input type=\"text\" id=\"search-input\" placeholder=\"/ search site...\" aria-label=\"Search site content\" autocomplete=\"off\" />\n      </div>\n    </div>\n  </div>\n</header>"
 }
 
-pub fn theme_html(src: str) -> str {
+pub fn active_for(path: str) -> str {
+    if (path.contains("doppler")) { return "doppler" }
+    if (path.contains("about")) { return "about" }
+    if (path.contains("files")) { return "files" }
+    if (path.contains("blog") || path.contains("mcp") || path.contains("dead-children")) { return "blog" }
+    ""
+}
+
+pub fn theme_html(src: str, active: str) -> str {
     let out = src.clone()
     if (!out.contains("family=Instrument+Serif")) {
         out = out.replace(
             "  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />",
             blood_head_tags()
         )
-    } else if (out.contains("href=\"/assets/design-system.css\"")) {
-        out = out.replace(
-            "href=\"/assets/design-system.css\"",
-            "href=\"/assets/design-system.css?v=blood\""
-        )
     }
-    if (out.contains("href=\"/assets/design-system.css?v=blood\"")) {
-        out = out.replace(
-            "href=\"/assets/design-system.css?v=blood\"",
-            "href=\"/assets/design-system.css?v=blood2\""
-        )
-    }
-    if (out.contains("[ <a href=\"/\">0x7C2f</a> ]")) {
-        out = out.replace(
-            "<span class=\"tui-titlebar-left\">[ <a href=\"/\">0x7C2f</a> ]</span>",
-            blood_brand_html()
-        )
-    }
-    if (out.contains("blood-brand-mark")) {
-        out = out.replace(
-            "<span class=\"tui-titlebar-left\"><a href=\"/\"><img class=\"blood-brand-mark\" src=\"/images/bloodshell-logo.jpg\" alt=\"\" />0x7C2f<em>.io</em></a></span>",
-            blood_brand_html()
-        )
+    out = out.replace("href=\"/assets/design-system.css\"", "href=\"/assets/design-system.css?v=blood4\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood\"", "href=\"/assets/design-system.css?v=blood4\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood2\"", "href=\"/assets/design-system.css?v=blood4\"")
+    out = out.replace("href=\"/assets/design-system.css?v=blood3\"", "href=\"/assets/design-system.css?v=blood4\"")
+
+    let start = out.find("<header class=\"tui-header\">") catch { NotFound => 999999 }
+    let end = out.find("</header>") catch { NotFound => 999999 }
+    if (start != 999999 && end != 999999 && end > start) {
+        let old_header = out[start..end + 9]
+        out = out.replace(old_header, blood_header_html(active))
     }
     out
 }
@@ -60,7 +60,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError,
     let updated: u64 = 0
     for path in targets {
         let orig = std.sys.Fs.read_text(path)?
-        let next = theme_html(orig)
+        let next = theme_html(orig, active_for(path))
         if (next != orig) {
             std.sys.write_text(path, next)?
             updated += 1
@@ -73,12 +73,13 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError,
     0
 }
 
-test "theme_html adds blood fonts and brand once" {
-    let sample = "<head>\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />\n</head>\n<body><span class=\"tui-titlebar-left\">[ <a href=\"/\">0x7C2f</a> ]</span></body>"
-    let first = theme_html(sample)
-    assert first.contains("family=Instrument+Serif")
-    assert first.contains("blood-brand-svg")
-    assert !first.contains("[ <a href=\"/\">0x7C2f</a> ]")
-    let second = theme_html(first)
+test "theme_html normalizes header to unified top header" {
+    let sample = "<head>\n  <link rel=\"stylesheet\" href=\"/assets/design-system.css\" />\n</head>\n<body><header class=\"tui-header\">old</header></body>"
+    let first = theme_html(sample, "blog")
+    assert first.contains("class=\"top\"")
+    assert first.contains("Projects")
+    assert first.contains("href=\"/blog/\" class=\"is-active\"")
+    assert !first.contains("tui-header")
+    let second = theme_html(first, "blog")
     assert second == first
 }

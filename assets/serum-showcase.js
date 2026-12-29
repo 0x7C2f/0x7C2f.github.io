@@ -487,17 +487,13 @@
     if (!backdrop || !input || !list) return;
 
     const items = [
-      { title: "Bloodshell", meta: "project · blood", url: "https://github.com/0x7C2f/bloodshell" },
-      { title: "Bansible", meta: "project · blood", url: "https://github.com/0x7C2f/bansible" },
-      { title: "Doppler Localization Simulator", meta: "interactive · physics", url: "/doppler-curve-localization-simulator/" },
-      { title: "Fluid Visualizer", meta: "interactive · webgl", url: "/fluid-visualizer/" },
-      { title: "Jules Enhancement Suite", meta: "project · javascript", url: "https://github.com/0x7C2f/Jules-Enhancement-Suite" },
-      { title: "MCP Servers Index", meta: "guide · api", url: "/mcp-usage-guide/" },
+      { title: "Bloodshell", meta: "featured project · blood", url: "https://github.com/0x7C2f/bloodshell" },
       { title: "Blog & Guides", meta: "site · /blog/", url: "/blog/" },
       { title: "PDF Library", meta: "site · /files/", url: "/files/" },
       { title: "About 0x7C2f", meta: "site · /about/", url: "/about/" },
+      { title: "Doppler Localization Simulator", meta: "experiment · physics", url: "/doppler-curve-localization-simulator/" },
+      { title: "Fluid Visualizer", meta: "experiment · webgl", url: "/fluid-visualizer/" },
       { title: "MCP Servers JSON", meta: "endpoint · json", url: "/api/mcp-servers.json" },
-      { title: "Classic Startpage", meta: "site · /startpage/", url: "/startpage/" },
       { title: "GitHub Profile", meta: "external · github", url: "https://github.com/0x7C2f" },
     ];
 

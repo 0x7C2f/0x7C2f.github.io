@@ -500,6 +500,21 @@ header.top.scrolled {
   gap: 28px;
 }
 
+.comet-grid-solo {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 24px;
+}
+
+.comet-grid-solo .rv-comet-stage {
+  width: 100%;
+  max-width: 390px;
+}
+
+.comet-grid-solo .rv-comet {
+  min-height: 468px;
+}
+
 .rv-comet-stage {
   perspective: 1200px;
   display: flex;

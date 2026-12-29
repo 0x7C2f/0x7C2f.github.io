@@ -734,7 +734,7 @@
     margin: 30px 0 12px;
   }
   .tui-main h2::before {
-    content: "— ";
+    content: "/ ";
     color: var(--accent);
     font-family: var(--font);
     font-weight: 500;
